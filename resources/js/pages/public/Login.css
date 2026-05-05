@@ -1,0 +1,121 @@
+
+.login-page {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: var(--bg);
+}
+
+.login-card {
+    background: var(--surface);
+    padding: 44px 40px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 32px var(--shadow);
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-card h1 {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    margin-bottom: 4px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+}
+
+.login-subtitle {
+    color: var(--muted);
+    margin-bottom: 28px;
+    font-size: 0.9rem;
+}
+
+.login-error {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--accent-soft);
+    margin-bottom: 16px;
+    font-size: 0.88rem;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 11px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.18s;
+}
+
+.form-group input::placeholder {
+    color: var(--muted);
+}
+
+.form-group input:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 13px;
+    background: var(--accent);
+    color: var(--surface);
+    border: none;
+    border-radius: 22px;
+    font-size: 0.95rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s;
+    margin-top: 12px;
+    letter-spacing: 0.02em;
+}
+
+.login-btn:hover {
+    background: var(--accent-hover);
+}
+
+.login-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.login-footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,225 @@
+{
+  "tables": {
+    "ROLES": {
+      "fields": {
+        "role_id": "int PK",
+        "role_name": "string",
+        "is_active": "boolean"
+      }
+    },
+    "USERS": {
+      "fields": {
+        "user_id": "int PK",
+        "email": "string UK",
+        "password_hash": "string",
+        "role_id": "int FK",
+        "created_at": "timestamp",
+        "deleted_at": "timestamp"
+      }
+    },
+    "PROFILES": {
+      "fields": {
+        "profile_id": "int PK",
+        "user_id": "int FK UK",
+        "first_name": "string",
+        "last_name": "string",
+        "phone": "string",
+        "profile_photo": "string"
+      }
+    },
+    "ADDRESSES": {
+      "fields": {
+        "address_id": "int PK",
+        "user_id": "int FK",
+        "label": "string",
+        "street": "string",
+        "barangay": "string",
+        "city": "string",
+        "province": "string",
+        "postal_code": "string",
+        "is_default": "boolean"
+      }
+    },
+    "CATEGORIES": {
+      "fields": {
+        "category_id": "int PK",
+        "category_name": "string",
+        "is_active": "boolean",
+        "deleted_at": "timestamp"
+      }
+    },
+    "PRODUCTS": {
+      "fields": {
+        "product_id": "int PK",
+        "category_id": "int FK",
+        "product_name": "string",
+        "description": "string",
+        "price": "decimal",
+        "main_image": "string",
+        "created_at": "timestamp",
+        "deleted_at": "timestamp"
+      }
+    },
+    "SIZES": {
+      "fields": {
+        "size_id": "int PK",
+        "size_name": "string"
+      }
+    },
+    "COLORS": {
+      "fields": {
+        "color_id": "int PK",
+        "color_name": "string",
+        "hex_code": "string"
+      }
+    },
+    "INVENTORY": {
+      "fields": {
+        "inventory_id": "int PK",
+        "product_id": "int FK",
+        "size_id": "int FK",
+        "color_id": "int FK",
+        "price": "decimal",
+        "stock_quantity": "int",
+        "sku": "string UK",
+        "variant_image": "string"
+      }
+    },
+    "CARTS": {
+      "fields": {
+        "cart_id": "int PK",
+        "user_id": "int FK",
+        "created_at": "timestamp"
+      }
+    },
+    "CART_ITEMS": {
+      "fields": {
+        "cart_item_id": "int PK",
+        "cart_id": "int FK",
+        "inventory_id": "int FK",
+        "quantity": "int"
+      }
+    },
+    "ORDERS": {
+      "fields": {
+        "order_id": "int PK",
+        "user_id": "int FK",
+        "address_id": "int FK",
+        "subtotal": "decimal",
+        "discount_total": "decimal",
+        "shipping_fee": "decimal",
+        "total_amount": "decimal",
+        "status": "string",
+        "created_at": "timestamp"
+      }
+    },
+    "ORDER_ITEMS": {
+      "fields": {
+        "order_item_id": "int PK",
+        "order_id": "int FK",
+        "inventory_id": "int FK",
+        "quantity": "int",
+        "price_at_purchase": "decimal"
+      }
+    },
+    "DISCOUNTS": {
+      "fields": {
+        "discount_id": "int PK",
+        "code": "string UK",
+        "discount_type": "string",
+        "value": "decimal",
+        "start_date": "date",
+        "end_date": "date",
+        "usage_limit": "int"
+      }
+    },
+    "ORDER_DISCOUNTS": {
+      "fields": {
+        "order_discount_id": "int PK",
+        "order_id": "int FK",
+        "discount_id": "int FK"
+      }
+    },
+    "PAYMENT_METHODS": {
+      "fields": {
+        "method_id": "int PK",
+        "method_name": "string",
+        "is_active": "boolean"
+      }
+    },
+    "PAYMENTS": {
+      "fields": {
+        "payment_id": "int PK",
+        "order_id": "int FK",
+        "method_id": "int FK",
+        "amount": "decimal",
+        "status": "string",
+        "transaction_ref": "string",
+        "paid_at": "timestamp"
+      }
+    },
+    "COURIERS": {
+      "fields": {
+        "courier_id": "int PK",
+        "courier_name": "string",
+        "base_fee": "decimal",
+        "is_active": "boolean"
+      }
+    },
+    "SHIPPING": {
+      "fields": {
+        "shipping_id": "int PK",
+        "order_id": "int FK",
+        "courier_id": "int FK",
+        "tracking_number": "string",
+        "shipping_status": "string",
+        "estimated_delivery": "timestamp"
+      }
+    },
+    "REVIEWS": {
+      "fields": {
+        "review_id": "int PK",
+        "user_id": "int FK",
+        "product_id": "int FK",
+        "rating": "int",
+        "comment": "string",
+        "created_at": "timestamp"
+      }
+    },
+    "AUDIT_LOGS": {
+      "fields": {
+        "log_id": "int PK",
+        "user_id": "int FK",
+        "action": "string",
+        "created_at": "timestamp"
+      }
+    },
+    "NOTIFICATIONS": {
+      "fields": {
+        "notification_id": "int PK",
+        "user_id": "int FK",
+        "title": "string",
+        "message": "text",
+        "is_read": "boolean",
+        "created_at": "timestamp"
+      }
+    }
+  },
+  "relationships": [
+    { "from": "ROLES", "to": "USERS", "type": "1-to-many" },
+    { "from": "USERS", "to": "PROFILES", "type": "1-to-1" },
+    { "from": "USERS", "to": "ADDRESSES", "type": "1-to-many" },
+    { "from": "USERS", "to": "CARTS", "type": "1-to-many" },
+    { "from": "CARTS", "to": "CART_ITEMS", "type": "1-to-many" },
+    { "from": "INVENTORY", "to": "CART_ITEMS", "type": "1-to-many" },
+    { "from": "USERS", "to": "ORDERS", "type": "1-to-many" },
+    { "from": "ORDERS", "to": "ORDER_ITEMS", "type": "1-to-many" },
+    { "from": "INVENTORY", "to": "ORDER_ITEMS", "type": "1-to-many" },
+    { "from": "ORDERS", "to": "PAYMENTS", "type": "1-to-1" },
+    { "from": "PAYMENT_METHODS", "to": "PAYMENTS", "type": "1-to-many" },
+    { "from": "ORDERS", "to": "SHIPPING", "type": "1-to-1" },
+    { "from": "COURIERS", "to": "SHIPPING", "type": "1-to-many" },
+    { "from": "USERS", "to": "REVIEWS", "type": "1-to-many" },
+    { "from": "PRODUCTS", "to": "REVIEWS", "type": "1-to-many" }
+  ]
+}

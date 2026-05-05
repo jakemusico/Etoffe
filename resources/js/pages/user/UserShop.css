@@ -1,0 +1,278 @@
+/* ── USER SHOP ── */
+
+/* Page wrapper */
+.shop-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* ── Top bar ── */
+.shop-topbar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 1rem 1.5rem;
+}
+
+/* Search */
+.shop-search {
+    position: relative;
+    flex-shrink: 0;
+    width: 260px;
+}
+.shop-search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+}
+.shop-search input {
+    width: 100%;
+    padding: 9px 12px 9px 36px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    outline: none;
+    color: #111;
+    background: #f9fafb;
+}
+.shop-search input:focus {
+    border-color: #c38b61;
+    background: #fff;
+}
+
+/* Category pills */
+.shop-filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+.shop-pill {
+    padding: 6px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    background: transparent;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+.shop-pill:hover { border-color: #c38b61; color: #c38b61; }
+.shop-pill.active { background: #c38b61; border-color: #c38b61; color: #fff; }
+
+/* ── Grid ── */
+/* 3 fixed equal columns. gap math:
+   col width = (100% - 2 × gap) / 3    */
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+/* ── Card ── */
+.shop-card {
+    display: block;              /* NOT flex — avoids height conflicts */
+    text-decoration: none;
+    color: inherit;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    overflow: hidden;            /* clips absolutely-positioned img */
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.shop-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.10);
+    border-color: #c38b61;
+}
+
+/* ── Image box ── */
+/* The padding-bottom trick:
+   height:0 + padding-bottom:100% = a box whose
+   height equals its OWN width (square).
+   The img is absolutely positioned inside,
+   so it NEVER pushes the box taller.       */
+.shop-card-img {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 100%;   /* square */
+    background: #f3f4f6;
+    overflow: hidden;
+}
+.shop-card-img img {
+    position: absolute;
+    inset: 0;               /* top/right/bottom/left: 0 */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+.shop-card:hover .shop-card-img img { transform: scale(1.07); }
+
+/* fallback no-image text */
+.shop-card-img span {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: #9ca3af;
+}
+
+/* ── Card body ── */
+.shop-card-body {
+    padding: 1rem 1.25rem 1.25rem;
+}
+.shop-card-cat {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #9ca3af;
+    margin: 0 0 4px;
+}
+.shop-card-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 6px;
+    line-height: 1.2;
+}
+
+.shop-card-desc {
+    font-size: 0.82rem;
+    color: #6b7280;
+    margin: 0 0 12px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 2.3em; /* fixed height for 2 lines to maintain grid uniformity */
+}
+
+.shop-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+}
+
+.shop-card-price {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #c38b61;
+}
+
+.shop-card-stock {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #10b981;
+    background: #ecfdf5;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+.shop-card-stock.out {
+    color: #ef4444;
+    background: #fef2f2;
+}
+
+.shop-card-sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 16px;
+    min-height: 22px; /* maintain space even if no sizes */
+}
+
+.shop-size-chip {
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    color: #374151;
+    text-transform: uppercase;
+}
+
+.shop-size-more {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #9ca3af;
+    align-self: center;
+}
+
+.shop-card-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px;
+    background: var(--accent, #C9996B);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.shop-card-btn:hover { background: var(--accent-hover, #B88555); transform: translateY(-1px); }
+.shop-card-btn:disabled {
+    background: #e5e7eb;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* ── Empty state ── */
+.shop-empty {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    color: #6b7280;
+}
+.shop-empty h2 { margin: 0; color: #111; font-size: 1.25rem; }
+.shop-empty p  { margin: 0; }
+.shop-empty button {
+    margin-top: 0.5rem;
+    padding: 9px 22px;
+    background: var(--accent, #C9996B);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.shop-empty button:hover { background: var(--accent-hover, #B88555); }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .shop-topbar { flex-direction: column; align-items: flex-start; }
+    .shop-search { width: 100%; }
+}
+@media (max-width: 680px) {
+    .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+}
+@media (max-width: 400px) {
+    .shop-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,411 @@
+/* ── Product Inventory Page ── */
+.admin-products-page {
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* ── Filters & Search ── */
+.ap-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--admin-radius-md);
+    border: 1px solid var(--admin-border);
+    margin-bottom: 2rem;
+    gap: 2rem;
+}
+
+.ap-filters {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.filter-chip {
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    border: 1px solid var(--admin-border);
+    background: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--admin-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.filter-chip:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.filter-chip.active {
+    background: var(--admin-accent);
+    color: #fff;
+    border-color: var(--admin-accent);
+}
+
+/* ── Grid ── */
+.ap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+/* ── Card ── */
+.ap-card {
+    background: #fff;
+    border-radius: var(--admin-radius-lg);
+    border: 1px solid var(--admin-border);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.ap-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--admin-shadow-hover);
+    border-color: var(--admin-accent);
+}
+
+.ap-card-img {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #f1f5f9;
+    position: relative;
+    overflow: hidden;
+}
+
+.ap-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.ap-card:hover .ap-card-img img {
+    transform: scale(1.1);
+}
+
+.ap-low-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: #ef4444;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.ap-card-body {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+.ap-card-cat {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--admin-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.ap-card-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--admin-ink);
+}
+
+.ap-card-price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--admin-accent);
+    margin-bottom: 1rem;
+}
+
+.ap-size-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1.25rem;
+}
+
+.ap-size-chip {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.7rem;
+}
+
+.ap-size-label { font-weight: 800; color: #64748b; }
+.ap-size-qty { font-weight: 700; color: #000; }
+.ap-size-empty { opacity: 0.4; }
+
+.ap-card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--admin-border);
+}
+
+.ap-btn-edit, .ap-btn-delete {
+    padding: 1rem;
+    border: none;
+    background: transparent;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.ap-btn-edit { color: var(--admin-ink); }
+.ap-btn-delete { color: #ef4444; border-left: 1px solid var(--admin-border); }
+
+.ap-btn-edit:hover { background: #f8fafc; }
+.ap-btn-delete:hover { background: #fef2f2; }
+
+/* ── Variant Manager in Modal ── */
+.ap-variant-section {
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 16px;
+    margin-top: 1.5rem;
+}
+
+.ap-variant-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.ap-variant-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.ap-variant-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.5fr 32px;
+    gap: 0.75rem;
+    align-items: center;
+    background: #fff;
+    padding: 0.75rem;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.ap-variant-row input[type="number"]::-webkit-inner-spin-button,
+.ap-variant-row input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.ap-variant-row input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* ── Modal Enhancements ── */
+.ap-modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: #f1f5f9;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--admin-muted);
+    transition: all 0.2s;
+}
+
+.ap-modal-close:hover {
+    background: #e2e8f0;
+    color: var(--admin-ink);
+}
+
+.ap-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+}
+
+.ap-modal-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: #f8fafc;
+    color: var(--admin-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e2e8f0;
+}
+
+.ap-modal-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--admin-ink);
+}
+
+.ap-modal-sub {
+    font-size: 0.85rem;
+    color: var(--admin-muted);
+    margin: 0.25rem 0 0 0;
+}
+
+.btn-small-outline {
+    background: transparent;
+    border: 1px solid var(--admin-border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    color: var(--admin-ink);
+    transition: all 0.2s;
+}
+
+.btn-small-outline:hover {
+    background: #f8fafc;
+}
+
+.btn-delete {
+    background: #fef2f2;
+    color: #ef4444;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-delete:hover {
+    background: #fee2e2;
+}
+
+/* ── Form Layout ── */
+.ap-form-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--admin-ink);
+    margin-bottom: 0.5rem;
+}
+
+/* ── Upload Zone ── */
+.ap-upload-zone {
+    border: 2px dashed var(--admin-border);
+    border-radius: 16px;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    background: #f8fafc;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ap-upload-zone:hover {
+    border-color: var(--admin-ink);
+    background: #f1f5f9;
+}
+
+.ap-upload-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--admin-muted);
+}
+
+.ap-upload-placeholder span {
+    font-weight: 700;
+    color: var(--admin-ink);
+}
+
+.ap-upload-placeholder p {
+    font-size: 0.75rem;
+    margin: 0;
+}
+
+.ap-preview-wrap {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+}
+
+.ap-preview-img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    background: #f1f5f9;
+}
+
+.ap-preview-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.ap-preview-wrap:hover .ap-preview-overlay {
+    opacity: 1;
+}
+
+/* ── Footer ── */
+.ap-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--admin-border);
+}
+

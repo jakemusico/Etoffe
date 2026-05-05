@@ -1,0 +1,224 @@
+.arv-container {
+    padding: 2rem;
+}
+
+.arv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.arv-header h1 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+}
+
+.arv-header p {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.arv-search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: 1rem;
+    padding: 0.75rem 1.25rem;
+    width: 350px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.arv-search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 0.95rem;
+    background: transparent;
+}
+
+.arv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 1.5rem;
+}
+
+.arv-card {
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: 1.5rem;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.arv-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+}
+
+.arv-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.arv-user-info {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.arv-avatar {
+    width: 48px;
+    height: 48px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
+.arv-user-info strong {
+    display: block;
+    font-size: 1.1rem;
+    color: var(--ink);
+}
+
+.arv-user-email {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0;
+}
+
+.arv-rating {
+    display: flex;
+    gap: 2px;
+    background: var(--bg);
+    padding: 6px 10px;
+    border-radius: 50px;
+}
+
+.arv-card-body {
+    flex: 1;
+}
+
+.arv-product-ref {
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.arv-product-ref span {
+    color: var(--muted);
+}
+
+.arv-product-ref strong {
+    color: var(--primary);
+}
+
+.arv-comment {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--ink);
+    font-style: italic;
+    background: var(--bg);
+    padding: 1rem;
+    border-radius: 1rem;
+}
+
+.arv-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-light);
+}
+
+.arv-date {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.arv-delete-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.arv-delete-btn:hover {
+    background: #fef2f2;
+}
+
+.arv-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 6rem 2rem;
+    background: white;
+    border: 1px dashed var(--border);
+    border-radius: 2rem;
+    color: var(--muted);
+}
+
+.arv-empty h3 {
+    margin: 1.5rem 0 0.5rem 0;
+    color: var(--ink);
+}
+
+.arv-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    gap: 1rem;
+    color: var(--muted);
+}
+
+.arv-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+    .arv-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+    
+    .arv-search-box {
+        width: 100%;
+    }
+    
+    .arv-grid {
+        grid-template-columns: 1fr;
+    }
+}
